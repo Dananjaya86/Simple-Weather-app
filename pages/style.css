@@ -6,17 +6,27 @@
 
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(to right, #00c6ff, #0072ff);
   color: #fff;
   display: flex;
   justify-content: center;
   align-items: flex-start;
   min-height: 100vh;
   padding: 30px;
-  transition: background 0.5s;
+  transition: background 0.5s ease-in-out;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: -1;
+}
 
+/* Weather App Container */
 .weather-app {
   background: rgba(0, 0, 0, 0.6);
   padding: 25px 30px;
@@ -25,7 +35,6 @@ body {
   width: 100%;
   max-width: 420px;
   box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
-  animation: fadeIn 1s ease-in-out;
 }
 
 .weather-app h2 {
@@ -34,7 +43,7 @@ body {
   letter-spacing: 1px;
 }
 
-
+/* Search box */
 .search {
   display: flex;
   gap: 8px;
@@ -54,7 +63,7 @@ body {
   padding: 12px 15px;
   border: none;
   border-radius: 8px;
-  background: #187ad6;
+  background: #2452e6;
   color: #fff;
   font-weight: bold;
   cursor: pointer;
@@ -62,40 +71,15 @@ body {
 }
 
 .search button:hover {
-  background: #4a3bd1;
+  background: #383ab8;
 }
 
-
+/* Weather info */
 #weatherResult {
- transition: transform .25s ease, box-shadow .25s ease;
-  transform-origin: center;
-  will-change: transform;
+  margin-top: 20px;
+  padding: 15px;
   background: rgba(255,255,255,0.1);
   border-radius: 10px;
-  padding: 15px;
-}
-
-@media (hover: hover) {
-  #weatherResult:hover {
-    transform: scale(1.03);
-    box-shadow: 0 12px 28px rgba(0,0,0,.25);
-  }
-}
-
-#weatherResult:focus-within {
-  transform: scale(1.03);
-  box-shadow: 0 12px 28px rgba(0,0,0,.25);
-  outline: none;
-}
-
-#weatherResult:active {
-  transform: scale(0.995);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #weatherResult {
-    transition: none;
-  }
 }
 
 #weatherResult img {
@@ -108,7 +92,7 @@ body {
   margin-bottom: 10px;
 }
 
-
+/* Forecast cards */
 #forecastResult {
   margin-top: 20px;
 }
@@ -139,7 +123,7 @@ body {
   margin: 8px 0;
 }
 
-
+/* Map */
 #map {
   margin-top: 20px;
   border-radius: 10px;
@@ -147,7 +131,7 @@ body {
   box-shadow: 0px 5px 15px rgba(0,0,0,0.4);
 }
 
-
+/* Animation */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-20px); }
   to { opacity: 1; transform: translateY(0); }

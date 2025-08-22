@@ -4,7 +4,12 @@ let map;
 document.getElementById("getWeatherBtn").addEventListener("click", () => {
   const city = document.getElementById("cityInput").value;
   if (city === "") {
-    alert("Please enter a city name");
+    Swal.fire({
+  icon: "error",
+  title: "Oops...",
+  text: "Please Enter City!",
+  
+});
     return;
   }
   getWeather(city);
@@ -14,7 +19,7 @@ document.getElementById("geoBtn").addEventListener("click", () => {
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(position => {
       const { latitude, longitude } = position.coords;
-      getWeather(`${latitude},${longitude}`); 
+      getWeather(`${latitude},${longitude}`); // WeatherAPI supports lat,long query
     });
   } else {
     alert("Geolocation is not supported by this browser.");
@@ -81,13 +86,7 @@ function changeBackground(condition) {
   }
 }
 
-/* Google Maps */
-function initMap() {
-  map = new google.maps.Map(document.getElementById("map"), {
-    center: { lat: 0, lng: 0 },
-    zoom: 2
-  });
-}
+
 
 function showMap(lat, lon, city) {
   const location = { lat: lat, lng: lon };
@@ -99,4 +98,21 @@ function showMap(lat, lon, city) {
     map: map,
     title: city
   });
+}
+
+function changeBackground(condition) {
+  const body = document.body;
+  let bgImage = "images/default.jpg"; // fallback
+
+  if (condition.toLowerCase().includes("sunny") || condition.toLowerCase().includes("clear")) {
+    bgImage = "images/sunny.jpg";
+  } else if (condition.toLowerCase().includes("cloud")) {
+    bgImage = "images/cloudy.jpg";
+  } else if (condition.toLowerCase().includes("rain")) {
+    bgImage = "images/rainy.jpg";
+  } else if (condition.toLowerCase().includes("snow")) {
+    bgImage = "images/snowy.jpg";
+  }
+
+  body.style.backgroundImage = `url(${bgImage})`;
 }
